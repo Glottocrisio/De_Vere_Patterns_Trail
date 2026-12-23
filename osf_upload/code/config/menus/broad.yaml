@@ -1,0 +1,22 @@
+name: broad
+key_value_min: 1
+key_value_max: 30
+start_offsets: [0, 1]
+key_lengths: [2, 3, 4]
+allow_singly_attested: true
+allow_repeats: false
+reverse_direction: true
+ampersand_switch: true
+gematria_alphabets: [24, 26]
+include_kt1: true
+include_kt1_reversed: true
+include_kt1_rotated: true
+include_counts: true
+include_date_digits: true
+include_syllable_mode: true
+conventions:
+  hyphen: [split, join]
+  initials: [split, join]
+  title: [include, exclude]
+  signature: [include, exclude]
+  ampersand: [token, drop]

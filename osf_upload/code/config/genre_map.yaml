@@ -1,0 +1,55 @@
+# Frozen before any target coherence scoring. Do not revise from target output.
+tei_div_type:
+  dedication: dedication
+  dedicatory: dedication
+  dedicatoryLetter: dedication
+  epistle: dedication
+  epistleDedicatory: dedication
+  preface: prefatory_verse
+  prefatory: prefatory_verse
+  toTheReader: to_the_reader
+  to_the_reader: to_the_reader
+  address: to_the_reader
+  commendatory: commendatory_verse
+  commendatoryVerse: commendatory_verse
+  # EEBO-TCP div types (inventory of local TCP files, 2026-11-23; PROTOCOL D1)
+  encomium: commendatory_verse
+  commendatory_verses: commendatory_verse
+  printer_to_the_reader: to_the_reader
+  author_to_the_reader: to_the_reader
+  author_to_book: prefatory_verse
+  verse: prefatory_verse
+
+title_regex:
+  - pattern: "to the readers?"
+    genre: to_the_reader
+  - pattern: "to the general reader"
+    genre: to_the_reader
+  - pattern: "ad lectorem"
+    genre: to_the_reader
+  - pattern: "dedicat"
+    genre: dedication
+  - pattern: "the epistle"
+    genre: dedication
+  - pattern: "epistle dedicatory"
+    genre: dedication
+  - pattern: "to the (right|most|honou?rable|worshipf)"
+    genre: dedication
+  - pattern: "in (praise|commendation) of"
+    genre: commendatory_verse
+  - pattern: "upon the"
+    genre: commendatory_verse
+  - pattern: "to (my|his|the) (worthy|honou?red|loving|ingenious|learned)"
+    genre: commendatory_verse
+  - pattern: "to the author"
+    genre: commendatory_verse
+  - pattern: "to his (worthy|honored|honoured|loving)"
+    genre: commendatory_verse
+
+strata:
+  S1:
+    genres: [dedication]
+    match_target: T1_sonnets_dedication
+  S2:
+    genres: [to_the_reader, commendatory_verse, prefatory_verse]
+    match_target: T2_to_the_reader

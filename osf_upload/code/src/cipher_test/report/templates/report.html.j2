@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Counted Acrostic Cipher Test — {{ run_id }}</title>
+<style>
+body { font-family: Georgia, serif; max-width: 960px; margin: 2rem auto; line-height: 1.45; color: #222; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; }
+th { background: #f4f0e6; }
+code { background: #f6f6f6; padding: 0.1rem 0.25rem; }
+img { max-width: 100%; }
+.warning { background: #fff3cd; padding: 0.75rem; border-left: 4px solid #c9a227; }
+</style>
+</head>
+<body>
+{{ body_html }}
+{% if figures %}
+<h2>Figures</h2>
+{% for fig in figures %}
+<p><img src="{{ fig.src }}" alt="{{ fig.alt }}"/><br/><em>{{ fig.alt }}</em></p>
+{% endfor %}
+{% endif %}
+</body>
+</html>

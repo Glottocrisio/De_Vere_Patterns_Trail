@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cipher-test"
+version = "0.1.0"
+description = "Counted acrostic cipher test for two Shakespearean paratexts"
+requires-python = ">=3.11"
+dependencies = [
+    "lxml==6.0.0",
+    "pandas==2.3.3",
+    "numpy==2.3.3",
+    "scipy==1.16.2",
+    "pyyaml==6.0.2",
+    "datasketch==2.0.0",
+    "matplotlib==3.10.3",
+    "jinja2==3.1.6",
+    "pymupdf==1.26.4",
+    "pyarrow==21.0.0",
+    "scikit-learn==1.7.2",
+    "pygematria==0.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+kenlm = ["kenlm"]
+
+[project.scripts]
+cipher-test = "cipher_test.cli:main"
+side-analyses = "side_analyses.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "side_analyses/src"]
+
+[tool.setuptools.package-data]
+cipher_test = ["report/templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "side_analyses/tests"]
+pythonpath = ["src", "side_analyses/src"]
+addopts = "-q"

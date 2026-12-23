@@ -1,0 +1,141 @@
+# Counted Acrostic Cipher Test — Report
+
+Run ID: `{{ run_id }}`  
+Frozen hash: `{{ freeze_hash }}`  
+Generated: {{ generated_at }}
+
+**Claim scope.** This report states statistical results about pattern frequency. It does not assert or deny authorship or intent.
+
+## 1. Data summary
+
+{{ data_summary }}
+
+### Transcription diffs
+
+See `reports/transcription_diffs.md`.
+
+{{ transcription_note }}
+
+### Open item O4 (dataset)
+
+{{ o4 }}
+
+Layout-fidelity coverage among controls: **{{ layout_coverage }}**.
+{% if layout_warning %}
+**WARNING:** {{ layout_warning }}
+{% endif %}
+
+Stratum sizes:
+
+| Stratum | n | note |
+|---|---|---|
+{% for row in strata_rows %}| {{ row.name }} | {{ row.n }} | {{ row.note }} |
+{% endfor %}
+
+## 2. Proxy validation
+
+The score is an **LM fit score**: how probable a 5-word (5-gram) language model finds a string's words in that order, compared with random picks from the same text. It mostly rewards familiar words in a familiar order. It has no notion of a sentence, and it gives no credit for puns or cryptic references (e.g. reading EVER as E. Vere). "Extracted string" below means the words a key picks out; calling a string a message or a reading is the proponent's claim, not something the score measures.
+
+AUC by contiguous-sequence length L (held-out documents): the share of pairs in which the model scores a real stretch of book text above a random order-preserving pick from the same text. 0.5 is chance.
+
+| L | ROC AUC |
+|---|---|
+{% for L, auc in aucs %}| {{ L }} | {{ auc }} |
+{% endfor %}
+
+{{ proxy_verdict }}
+
+## 3. Primary results
+
+Each hypothesis is tested in the arm fixed before the freeze (config `primary_arm`). The two ask different questions:
+
+{{ question_lines }}
+
+The statistic is the target's best z over every order of its published key numbers, in its stratum's units, under the splittings of its published reading(s) (key-orders arm); its best z of the claimed key alone over those splittings (fixed arm); or its Zmax over the whole derived search space (derived arm). Every control gets the same keys, units and splittings as its target. p is the target's **rank among these n controls**: p = (1 + controls at or above the target) / (1 + n). It describes this set of controls, which are what survived the date, length, language and near-copy filters; it is not a sample from a wider population. Holm keeps the chance of any false positive across the two tests at the stated level; it does not merge them into one question, and no combined p is given.
+
+| Hypothesis | Target | Arm | Statistic | n | p | Holm-adjusted p |
+|---|---|---|---|---|---|---|
+{% for r in primary %}| {{ r.h }} | {{ r.target }} | {{ r.arm }} | {{ r.zmax }} | {{ r.n }} | {{ r.p }} | {{ r.holm }} |
+{% endfor %}
+
+Where each target's statistic comes from:
+
+{{ source_lines }}
+
+**Clustered controls.** Many controls share a volume or an author, so they are not n independent trials. Each row keeps one control per volume (or per author), picked at random {{ clustered[0].draws if clustered and clustered[0].draws else "" }} times, and gives the median rank p and its 5th–95th percentile range. Unattributed texts count as their own author.
+
+| Hypothesis | one per | controls | clusters | median p | 90% range | smallest possible p |
+|---|---|---|---|---|---|---|
+{% for r in clustered %}| {{ r.h }} | {{ r.by }} | {{ r.n }} | {{ r.clusters }} | {{ r.median }} | {{ r.range }} | {{ r.min_p }} |
+{% endfor %}
+
+### Full-claim rules
+
+{{ full_claim }}
+
+{{ primary_note }}
+
+## 4. Supporting arms
+
+The other arms of each hypothesis, not part of the Holm family. n counts controls with a statistic; the smallest possible p is 1/(n+1).
+
+| Hypothesis | Target | Arm | Statistic | n | p | smallest possible p |
+|---|---|---|---|---|---|---|
+{% for r in fixed %}| {{ r.h }} | {{ r.target }} | {{ r.arm }} | {{ r.z }} | {{ r.n }} | {{ r.p }} | {{ r.min_p }} |
+{% endfor %}
+
+## 5. Structural secondary tests
+
+Analytic expectations (uniform N): 6-2-4 exhaustion ≈ 3/12, strict closure ≈ 1/12; 11-9 exhaustion ≈ 2/20, strict closure ≈ 1/20.
+
+{{ structural }}
+
+Computed key sums are reported as calculated. T1 key 6-2-4 sums to **12**, not 20 (open item O3). Closure_alt is stubbed (open item O2).
+
+## 6. Power and negative controls
+
+{{ power }}
+
+{{ negative }}
+
+Interpretation rule: if power < 0.80 at the target's L, counting a plant as detected only at the Holm level (p ≤ alpha / 2), a non-significant result is **inconclusive**, not negative.
+
+## 7. Sensitivity
+
+{{ sensitivity }}
+
+## 8. Highest-scoring control extractions
+
+Each control's best string in its hypothesis's primary arm, highest first.
+
+| stratum | arm | rank | id | key | unit | convention | z | extracted string |
+|---|---|---|---|---|---|---|---|---|
+{% for r in top_controls %}| {{ r.stratum }} | {{ r.arm }} | {{ r.rank }} | {{ r.id }} | {{ r.key }} | {{ r.unit }} | {{ r.convention }} | {{ r.z }} | {{ r.message }} |
+{% endfor %}
+
+## 9. Multiplicity ledger
+
+`K_tried` is the number of (key, convention, unit) tries per text: in the key-orders arm (the primary search) and in the derived search.
+
+{{ multiplicity }}
+
+## 10. Limitations and open items
+
+{{ limitations }}
+
+- **No human check of the score.** No reader judged whether high-scoring strings read as phrases (dropped from the plan on 2026-12-23, before any run). The score's only validation is the held-out check in section 2.
+- **O1 / O7.** T2's claimed unit is metrical feet. Since 2026-12-18, S2 controls and T2 are tested in metrical feet only, in every arm, so no text gets a choice the others lack; S1 and T1 in words. Words are also scored for S2 and T2, for the sensitivity rows only (the poem's best over words and feet, the design before 2026-12-18, and words alone). The test does not charge T2 for the choice of feet as its unit.
+- **Feet are scored as syllable pieces.** The LM was trained on words; a foot such as "lo·uing" reaches it as "lo uing". With `feet_null: matched` every random pick has as many whole-word and part-word feet as the string it is compared with, so landing on whole words earns nothing by itself. T2's claimed string has two part-word feet ("·uer had", "·uer writ") and two whole-word feet.
+- **O6.** Feet come from a rule-based syllabifier validated on held-out pentameter (see PROTOCOL.md). The rules were developed with T2's words in view.
+- **O8.** The TWO acrostic reads only the outdented lines of the printed page; the transcriptions do not record indentation.
+- **O2.** Proponent "closed loop" definition not supplied; strict closure only.
+- **O3.** 6+2+4 = 12; "sum to 20" is not tested for T1.
+- **O4.** The comparison texts come from EEBO-TCP and, for a few drama texts, from Berger and Massai's transcriptions.
+
+Control sample review: {{ review_flag }}
+
+## 11. Decisions made after seeing data, and earlier looks at the targets
+
+Copied from the frozen `config/decisions_log.md` (hashed in the freeze).
+
+{{ history }}

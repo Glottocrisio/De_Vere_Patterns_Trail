@@ -1,0 +1,22 @@
+name: mirror
+key_value_min: 1
+key_value_max: 30
+start_offsets: [0]
+key_lengths: [2, 3]
+allow_singly_attested: false
+allow_repeats: false
+reverse_direction: false
+ampersand_switch: false
+gematria_alphabets: [24]
+include_kt1: true
+include_kt1_reversed: false
+include_kt1_rotated: false
+include_counts: false
+include_date_digits: false
+include_syllable_mode: false
+conventions:
+  hyphen: [split, join]
+  initials: [split, join]
+  title: [include, exclude]
+  signature: [include, exclude]
+  ampersand: [token]
