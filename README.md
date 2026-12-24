@@ -1,4 +1,4 @@
-# Counted Acrostic Cipher Test
+# Proposed null ciphers in Shakespeare’s front matter: a fluency test against comparison texts
 
 A computational test of whether two proposed counted-acrostic (skip-count) ciphers in Shakespearean paratexts produce hidden messages that are more coherent, or more neatly structured, than chance would produce. The two paratexts are the 1609 Sonnets dedication and Ben Jonson's "To the Reader" in the 1623 First Folio.
 
