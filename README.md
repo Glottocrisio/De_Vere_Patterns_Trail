@@ -1,6 +1,6 @@
 # Proposed null ciphers in Shakespeare’s front matter: a fluency test against comparison texts
 
-A computational test of whether two proposed counted-acrostic (skip-count) ciphers in Shakespearean paratexts produce hidden messages that are more coherent, or more neatly structured, than chance would produce. The two paratexts are the 1609 Sonnets dedication and Ben Jonson's "To the Reader" in the 1623 First Folio.
+A computational test of whether two proposed skip-count hidden messages in Shakespearean paratexts produce content that is more coherent, or more neatly structured, than chance would produce. The two paratexts are the 1609 Sonnets dedication and Ben Jonson's "To the Reader" in the 1623 First Folio.
 
 > **Start with [`PROTOCOL.md`](PROTOCOL.md).** It holds the corpus assessment, the decisions taken
 > on 2026-11-22 (EEBO-TCP added, LM-only coherence score, key 11-9-2) and the work plan. Where
